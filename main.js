@@ -1,5 +1,4 @@
 const { app, BrowserWindow, Menu, session } = require('electron');
-const path = require('path');
 
 function createWindow() {
     const win = new BrowserWindow({
@@ -8,7 +7,6 @@ function createWindow() {
         minWidth: 600,
         minHeight: 500,
         title: app.getName(),
-        icon: path.join(__dirname, 'build', 'icon.png'),
         backgroundColor: '#14121f',
         autoHideMenuBar: true,
         webPreferences: {
@@ -20,7 +18,6 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
-    // Камера и микрофон нужны для видеозвонка: разрешаем только их
     session.defaultSession.setPermissionRequestHandler((wc, permission, callback) => {
         callback(permission === 'media' || permission === 'mediaKeySystem');
     });

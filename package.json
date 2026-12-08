@@ -26,18 +26,15 @@
             "main.js",
             "index.html",
             "style.css",
-            "script.js",
-            "build/icon.png"
+            "script.js"
         ],
         "directories": {
-            "output": "dist",
-            "buildResources": "build"
+            "output": "dist"
         },
         "win": {
             "target": [
                 { "target": "nsis", "arch": ["x64"] }
-            ],
-            "icon": "build/icon.png"
+            ]
         },
         "nsis": {
             "oneClick": false,

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gossip</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Установка как приложение (PWA) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#7b4dff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Gossip">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+<body>
+    <header>
+        <h1>Gossip</h1>
+        <div class="top-controls">
+            <input id="nameInput" type="text" maxlength="30" data-i18n-placeholder="namePlaceholder">
+            <button id="langBtn" class="ghost" type="button">EN</button>
+            <button id="themeBtn" class="ghost" type="button">☀</button>
+        </div>
+    </header>
+
+    <div id="status" class="statusbar"></div>
+
+    <div class="devices">
+        <label><span data-i18n="camera"></span> <select id="camSelect"></select></label>
+        <label><span data-i18n="mic"></span> <select id="micSelect"></select></label>
+    </div>
+
+    <main>
+        <div class="box">
+            <video id="remote" autoplay playsinline></video>
+            <p id="remoteLabel"></p>
+        </div>
+        <div class="box">
+            <video id="local" autoplay playsinline muted></video>
+            <p id="localLabel"></p>
+        </div>
+    </main>
+
+    <footer>
+        <button id="call" data-i18n="call"></button>
+        <button id="hangup" data-i18n="hangup" disabled></button>
+        <button id="mute"></button>
+        <button id="cam"></button>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(console.error));
+        }
+    </script>
+</body>
+
+</html>

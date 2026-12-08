@@ -1,0 +1,56 @@
+{
+    "name": "gossip",
+    "productName": "Gossip",
+    "version": "1.0.0",
+    "description": "Видеозвонки 1 на 1 (WebRTC) в приложении Electron",
+    "author": {
+        "name": "Айгуль",
+        "email": "elibekovaa@users.noreply.github.com"
+    },
+    "license": "MIT",
+    "homepage": "https://github.com/elibekovaa/gossip",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/elibekovaa/gossip.git"
+    },
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "dist": "electron-builder --win --x64 --publish never"
+    },
+    "build": {
+        "appId": "com.elibekovaa.gossip",
+        "productName": "Gossip",
+        "copyright": "Copyright © 2026 Айгуль",
+        "files": [
+            "main.js",
+            "index.html",
+            "style.css",
+            "script.js",
+            "build/icon.png"
+        ],
+        "directories": {
+            "output": "dist",
+            "buildResources": "build"
+        },
+        "win": {
+            "target": [
+                { "target": "nsis", "arch": ["x64"] }
+            ],
+            "icon": "build/icon.png"
+        },
+        "nsis": {
+            "oneClick": false,
+            "perMachine": false,
+            "allowToChangeInstallationDirectory": true,
+            "createDesktopShortcut": true,
+            "createStartMenuShortcut": true,
+            "shortcutName": "Gossip",
+            "artifactName": "${productName}-Setup-${version}.${ext}"
+        }
+    },
+    "devDependencies": {
+        "electron": "^33.2.0",
+        "electron-builder": "^25.1.8"
+    }
+}
